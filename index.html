@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffe5ee">
+  <title>A Little Question for You</title>
+
+  <!-- Connects the design and animation styles -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Loads JavaScript after the HTML is ready -->
+  <script src="script.js?v=20261001-watermark" defer></script>
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">A little question for you</p>
+
+    <!-- Change "Your Name" to the person's name -->
+    <h1>Dear <span class="name">Your Name</span>,</h1>
+
+    <div class="big-heart" aria-hidden="true">♥</div>
+
+    <!-- Change this message to your own words -->
+    <p class="message">
+      You make ordinary days feel a little more special.
+      I have something important to ask you…
+    </p>
+
+    <h2>Will you go out with me?</h2>
+
+    <div class="buttons">
+      <button class="yes" id="yesButton">Yes, I’d love to!</button>
+      <button class="no" id="noButton" type="button">No, I don’t love you</button>
+    </div>
+
+    <p class="answer" id="answer" aria-live="polite"></p>
+    <p class="hint">Made with a little courage and a lot of heart ✨</p>
+  </main>
+</body>
+</html>

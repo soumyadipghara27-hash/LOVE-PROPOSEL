@@ -1,0 +1,271 @@
+:root {
+  --bg: #000000;
+  --red: #ff254f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  display: block;
+  font-family: "Inter", sans-serif;
+  background: var(--bg);
+}
+
+.love-field {
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  pointer-events: none;
+  background: #000;
+}
+
+.meteor-field {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.meteor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: rgba(255, 205, 216, 0.96);
+  opacity: 0;
+  filter: blur(var(--meteor-blur));
+  text-shadow: 0 0 10px rgba(255, 74, 112, 0.38);
+  white-space: nowrap;
+  will-change: transform, opacity;
+  animation: meteor-fall var(--meteor-duration) linear forwards;
+}
+
+.meteor::after {
+  position: absolute;
+  top: -96px;
+  left: 50%;
+  width: 2px;
+  height: 88px;
+  background: linear-gradient(to top, rgba(255, 204, 216, 0.72), rgba(255, 83, 121, 0.28) 58%, transparent);
+  content: "";
+  filter: drop-shadow(0 0 8px rgba(255, 83, 121, 0.48));
+  transform: translateX(-50%) rotate(-16deg);
+}
+
+.meteor-heart {
+  line-height: 1;
+}
+
+.meteor-word {
+  color: rgba(255, 218, 226, 0.78);
+  font-family: Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.love-field::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: radial-gradient(ellipse 36% 32% at 50% 51%, rgba(255, 37, 79, 0.12), rgba(183, 12, 48, 0.04) 48%, transparent 76%);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+}
+
+.love-field.forming::before {
+  animation: aura-breathe 3.2s ease-in-out infinite;
+}
+
+.love-field.complete::before {
+  animation-duration: 2.2s;
+  opacity: 0.48;
+}
+
+.love-field::after {
+  position: absolute;
+  top: 51%;
+  left: 50%;
+  z-index: 2;
+  color: rgba(255, 112, 143, 0.72);
+  content: "♥";
+  font-family: Georgia, serif;
+  font-size: 56px;
+  line-height: 1;
+  opacity: 0;
+  pointer-events: none;
+  text-shadow: 0 0 5px rgba(255, 47, 93, 0.22), 0 0 12px rgba(255, 47, 93, 0.1);
+  transform: translate(-50%, -50%) scale(0.88);
+}
+
+.love-field.forming::after {
+  animation: center-heart-breathe 2.6s ease-in-out infinite;
+}
+
+.love-word {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  color: #ff2f5d;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 0 1px rgba(255, 47, 93, 0.22), 0 0 4px rgba(255, 47, 93, 0.1);
+  opacity: 0;
+}
+
+.love-word.gathering {
+  animation-name: gather-word;
+  animation-duration: var(--gather-duration);
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-delay: var(--gather-delay);
+  animation-fill-mode: both;
+}
+
+.love-field.complete .love-word.settled {
+  animation: heart-float 4.4s ease-in-out infinite, heart-glow 4.4s ease-in-out infinite;
+  animation-delay: var(--pulse-delay, 0ms), var(--pulse-delay, 0ms);
+}
+
+.creator-watermark {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 5;
+  display: grid;
+  gap: 2px;
+  padding: 7px 10px 7px 12px;
+  border-right: 2px solid rgba(255, 178, 195, 0.7);
+  background: rgba(12, 5, 8, 0.26);
+  color: #ffe2e9;
+  opacity: 0.55;
+  text-align: right;
+  pointer-events: none;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.watermark-label {
+  color: rgba(255, 200, 213, 0.86);
+  font: 600 8px/1.2 "Inter", sans-serif;
+  letter-spacing: 0.18em;
+}
+
+.watermark-name {
+  font: 700 18px/1.05 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 8px rgba(255, 112, 143, 0.28);
+  white-space: nowrap;
+}
+
+.music-button {
+  position: fixed;
+  z-index: 2;
+  left: 50%;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  padding: 12px 18px;
+  transform: translateX(-50%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(217, 20, 59, 0.92);
+  box-shadow: 0 6px 24px rgba(255, 37, 79, 0.35);
+  font: 700 14px "Inter", sans-serif;
+  cursor: pointer;
+}
+
+.music-button:hover {
+  transform: translateX(-50%) translateY(-2px);
+}
+
+.music-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.music-button[hidden] {
+  display: none;
+}
+
+@keyframes gather-word {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+    transform: translate(var(--start-x), var(--start-y)) scale(0.72) rotate(var(--start-rotation));
+  }
+  to {
+    opacity: 1;
+    filter: drop-shadow(0 0 2px rgba(255, 39, 79, 0.2));
+    transform: translate(var(--target-x), var(--target-y)) scale(1.05) rotate(var(--target-rotation));
+  }
+}
+
+@keyframes aura-breathe {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes heart-glow {
+  0%, 100% { text-shadow: 0 0 1px rgba(255, 47, 93, 0.2), 0 0 3px rgba(255, 47, 93, 0.08); }
+  50% { text-shadow: 0 0 3px rgba(255, 47, 93, 0.38), 0 0 6px rgba(255, 47, 93, 0.18); }
+}
+
+@keyframes heart-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+
+@keyframes center-heart-breathe {
+  0%, 100% {
+    opacity: 0.72;
+    text-shadow: 0 0 5px rgba(255, 47, 93, 0.22), 0 0 12px rgba(255, 47, 93, 0.1);
+    transform: translate(-50%, -50%) scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    text-shadow: 0 0 11px rgba(255, 47, 93, 0.58), 0 0 24px rgba(255, 47, 93, 0.32), 0 0 36px rgba(255, 47, 93, 0.14);
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+@keyframes meteor-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--meteor-x), -14vh, 0) rotate(-16deg) scale(0.78);
+  }
+  14% { opacity: var(--meteor-opacity); }
+  82% { opacity: var(--meteor-opacity); }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--meteor-x) + var(--meteor-drift)), 114vh, 0) rotate(16deg) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meteor {
+    display: none;
+  }
+
+  .love-field.forming::before,
+  .love-field.forming::after,
+  .love-word.gathering,
+  .love-field.complete .love-word.settled {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+}
