@@ -129,11 +129,12 @@ body {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   white-space: nowrap;
-  text-shadow: 0 0 1px rgba(255, 47, 93, 0.22), 0 0 4px rgba(255, 47, 93, 0.1);
+  text-shadow: 0 0 1px rgba(255, 47, 93, 0.16), 0 0 2px rgba(255, 47, 93, 0.08);
   opacity: 0;
-  will-change: transform;
   backface-visibility: hidden;
   -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+  transform-style: preserve-3d;
 }
 
 .love-word.gathering {
@@ -224,11 +225,11 @@ body {
 @keyframes gather-word {
   from {
     opacity: 0;
-    transform: translate(var(--start-x), var(--start-y)) scale(0.72) rotate(var(--start-rotation));
+    transform: translate(var(--start-x), var(--start-y)) rotate(var(--start-rotation));
   }
   to {
     opacity: 1;
-    transform: translate(var(--target-x), var(--target-y)) scale(1.05) rotate(var(--target-rotation));
+    transform: translate(var(--target-x), var(--target-y)) rotate(var(--target-rotation));
   }
 }
 
@@ -238,8 +239,8 @@ body {
 }
 
 @keyframes heart-glow {
-  0%, 100% { text-shadow: 0 0 1px rgba(255, 47, 93, 0.2), 0 0 3px rgba(255, 47, 93, 0.08); }
-  50% { text-shadow: 0 0 3px rgba(255, 47, 93, 0.38), 0 0 6px rgba(255, 47, 93, 0.18); }
+  0%, 100% { text-shadow: 0 0 1px rgba(255, 47, 93, 0.16), 0 0 2px rgba(255, 47, 93, 0.08); }
+  50% { text-shadow: 0 0 2px rgba(255, 47, 93, 0.28); }
 }
 
 @keyframes heart-float {

@@ -78,7 +78,7 @@ function settleParticle(particle) {
   if (particle.el.classList.contains('settled')) return;
 
   particle.el.style.opacity = '1';
-  particle.el.style.transform = `translate(${particle.tx}px, ${particle.ty}px) scale(1.05) rotate(${particle.rotation}deg)`;
+  particle.el.style.transform = `translate(${particle.tx}px, ${particle.ty}px) rotate(${particle.rotation}deg)`;
   particle.el.classList.remove('gathering');
   particle.el.classList.add('settled');
   settledCount += 1;
@@ -108,7 +108,7 @@ function createLoveWord(index) {
     arcFraction,
     tx: centerX + targetCurve.x * spreadX,
     ty: centerY - targetCurve.y * spreadY * 0.9,
-    size: 9,
+    size: 11,
     rotation: 0,
     duration: 2500 + Math.random() * 700,
     delay: 0,
@@ -119,7 +119,7 @@ function createLoveWord(index) {
   word.style.top = '0px';
   word.style.fontSize = `${particle.size}px`;
   word.style.opacity = '0';
-  word.style.transform = `translate(${start.x}px, ${start.y}px) scale(0.72) rotate(${particle.rotation + 14}deg)`;
+  word.style.transform = `translate(${start.x}px, ${start.y}px) rotate(${particle.rotation + 14}deg)`;
 
   loveField.appendChild(word);
   particle.tx -= word.offsetWidth / 2;
