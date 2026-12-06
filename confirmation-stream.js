@@ -70,7 +70,6 @@ function createMeteor() {
   meteor.style.setProperty('--meteor-drift', `${direction * (90 + Math.random() * 190)}px`);
   meteor.style.setProperty('--meteor-duration', `${duration}ms`);
   meteor.style.setProperty('--meteor-opacity', `${0.3 + Math.random() * 0.28}`);
-  meteor.style.setProperty('--meteor-blur', `${Math.random() * 0.7}px`);
   meteor.addEventListener('animationend', () => meteor.remove(), { once: true });
   meteorField.appendChild(meteor);
 }
@@ -79,7 +78,6 @@ function settleParticle(particle) {
   if (particle.el.classList.contains('settled')) return;
 
   particle.el.style.opacity = '1';
-  particle.el.style.filter = 'drop-shadow(0 0 1px rgba(255, 39, 79, 0.18))';
   particle.el.style.transform = `translate(${particle.tx}px, ${particle.ty}px) scale(1.05) rotate(${particle.rotation}deg)`;
   particle.el.classList.remove('gathering');
   particle.el.classList.add('settled');
@@ -122,7 +120,6 @@ function createLoveWord(index) {
   word.style.fontSize = `${particle.size}px`;
   word.style.opacity = '0';
   word.style.transform = `translate(${start.x}px, ${start.y}px) scale(0.72) rotate(${particle.rotation + 14}deg)`;
-  word.style.filter = 'blur(3px)';
 
   loveField.appendChild(word);
   particle.tx -= word.offsetWidth / 2;

@@ -46,10 +46,11 @@ body {
   left: 0;
   color: rgba(255, 205, 216, 0.96);
   opacity: 0;
-  filter: blur(var(--meteor-blur));
   text-shadow: 0 0 10px rgba(255, 74, 112, 0.38);
   white-space: nowrap;
   will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
   animation: meteor-fall var(--meteor-duration) linear forwards;
 }
 
@@ -109,6 +110,9 @@ body {
   pointer-events: none;
   text-shadow: 0 0 5px rgba(255, 47, 93, 0.22), 0 0 12px rgba(255, 47, 93, 0.1);
   transform: translate(-50%, -50%) scale(0.88);
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 .love-field.forming::after {
@@ -127,6 +131,9 @@ body {
   white-space: nowrap;
   text-shadow: 0 0 1px rgba(255, 47, 93, 0.22), 0 0 4px rgba(255, 47, 93, 0.1);
   opacity: 0;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 .love-word.gathering {
@@ -150,14 +157,23 @@ body {
   display: grid;
   gap: 2px;
   padding: 7px 10px 7px 12px;
-  border-right: 2px solid rgba(255, 178, 195, 0.7);
-  background: rgba(12, 5, 8, 0.26);
   color: #ffe2e9;
   opacity: 0.55;
   text-align: right;
   pointer-events: none;
+  isolation: isolate;
+}
+
+.creator-watermark::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-right: 2px solid rgba(255, 178, 195, 0.7);
+  background: rgba(12, 5, 8, 0.26);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
+  content: "";
+  pointer-events: none;
 }
 
 .watermark-label {
@@ -187,6 +203,9 @@ body {
   box-shadow: 0 6px 24px rgba(255, 37, 79, 0.35);
   font: 700 14px "Inter", sans-serif;
   cursor: pointer;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 .music-button:hover {
@@ -205,12 +224,10 @@ body {
 @keyframes gather-word {
   from {
     opacity: 0;
-    filter: blur(3px);
     transform: translate(var(--start-x), var(--start-y)) scale(0.72) rotate(var(--start-rotation));
   }
   to {
     opacity: 1;
-    filter: drop-shadow(0 0 2px rgba(255, 39, 79, 0.2));
     transform: translate(var(--target-x), var(--target-y)) scale(1.05) rotate(var(--target-rotation));
   }
 }

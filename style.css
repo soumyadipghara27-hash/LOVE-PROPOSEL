@@ -18,15 +18,28 @@ body {
 .card {
   position: relative;
   z-index: 1;
+  isolation: isolate;
   width: min(92vw, 620px);
   padding: 42px 28px;
   text-align: center;
+  animation: appear 900ms ease both;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.card::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
   border: 1px solid rgba(255, 255, 255, 0.8);
   border-radius: 30px;
   background: rgba(255, 255, 255, 0.78);
   box-shadow: 0 24px 80px rgba(126, 58, 93, 0.18);
   backdrop-filter: blur(12px);
-  animation: appear 900ms ease both;
+  -webkit-backdrop-filter: blur(12px);
+  content: "";
+  pointer-events: none;
 }
 
 .eyebrow {
@@ -64,6 +77,9 @@ h1 {
   font-size: 4.5rem;
   filter: drop-shadow(0 8px 12px rgba(237, 91, 141, 0.25));
   animation: heartbeat 1.2s ease-in-out infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 .buttons {
@@ -86,6 +102,9 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 button:hover {
@@ -128,6 +147,9 @@ button:hover {
   pointer-events: none;
   animation: float-up linear forwards;
   z-index: 0;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 @keyframes appear {
@@ -143,7 +165,7 @@ button:hover {
 
 @keyframes heartbeat {
   0%, 100% { transform: scale(1); }
-  15% { transform: scale(1.16); }
+  15% { transform: scale(1.15); }
   30% { transform: scale(1); }
   45% { transform: scale(1.1); }
 }
